@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/share.png">
+<title>StudentDashboard-StudentIQ</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: { colors: { primary: '#7c3aed' } }
+  }
+}
+</script>
+<!-- Include Alpine.js in your <head> -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<!-- AOS for scroll animations -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Feather Icons -->
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #7c3aed;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+</style>
+</head>
+  <!-- Mobile Hamburger -->
+  <div class="md:hidden flex justify-between items-center bg-white dark:bg-gray-900 p-4 shadow-md">
+    <a href="/home.html">
+      <h2 class="text-2xl font-bold text-purple-600">Student-Dashboard</h2>
+    </a>
+    
+    <button id="mobileMenuButton" class="text-2xl focus:outline-none">
+      ☰
+    </button>
+  </div>
+<!-- ================= STUDENT DASHBOARD ================= -->
+<section class="min-h-screen bg-gray-50 dark:bg-gray-950 flex flex-col md:flex-row">
+
+<!-- Sidebar -->
+<aside id="mobileMenu" class="bg-white dark:bg-gray-900 w-64 min-h-screen shadow-lg 
+                            absolute md:sticky md:top-0 z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+  <div class="p-6">
+    <a href="/index.html"><h2 class="text-2xl font-bold text-purple-600 mb-8 hidden md:block">StudentIQ</h2></a>
+    
+    <nav class="space-y-4">
+      <a href="#overview" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">🏠</span> Overview
+      </a>
+      <a href="#skills" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">🧠</span> Skills
+      </a>
+      <a href="#internships" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">💼</span> Internships
+      </a>
+      <a href="#exams" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">📊</span> Exams
+      </a>
+      <a href="#career" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">🚀</span> Career Paths
+      </a>
+      <a href="#settings" class="flex items-center gap-3 p-3 rounded-lg hover:bg-purple-100 dark:hover:bg-gray-800 transition">
+        <span class="text-purple-600">⚙️</span> Settings
+      </a>
+      
+    </nav>
+    
+  </div>
+   <!-- Mobile Logout -->
+    <a href="/index.html"
+      class="lg:hidden mt-6 bg-red-500 hover:bg-red-600 text-white text-center py-2 rounded-lg">
+      🚪 Logout
+    </a>
+</aside>
+
+
+  <!-- Main Content -->
+  <main class="flex-1 p-6 md:p-12">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row justify-between items-center mb-10">
+      <h1 class="text-3xl font-bold mb-4 md:mb-0">Welcome, Srinivas K A!</h1>
+      <div class="flex items-center gap-4">
+        <button class="relative p-2 rounded-full bg-gray-200 dark:bg-gray-800 hover:bg-purple-100 transition">
+          🔔
+          <span class="absolute top-0 right-0 inline-block w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-2">
+          <img src="/assets/rev3.jpg" alt="Profile" class="w-10 h-10 rounded-full border-2 border-purple-600">
+          <span class="hidden md:block text-gray-700 dark:text-gray-300 font-medium">Srinivas K A</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+      <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-lg font-semibold mb-2">Skills Acquired</h3>
+        <p class="text-3xl font-bold text-purple-600">12</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Total skills tracked</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-lg font-semibold mb-2">Internships</h3>
+        <p class="text-3xl font-bold text-green-500">3</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Active & completed</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-lg font-semibold mb-2">Exams</h3>
+        <p class="text-3xl font-bold text-yellow-500">5</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Scheduled & completed</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-lg font-semibold mb-2">Career Insights</h3>
+        <p class="text-3xl font-bold text-pink-500">8</p>
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Paths suggested</p>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid sm:grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+      <div class="p-6 rounded-3xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-xl font-bold mb-6">Skills Growth Trend</h3>
+        <div class="w-full h-64 bg-gray-200 dark:bg-gray-800 rounded-lg flex items-end gap-2 p-2">
+          <div class="w-8 bg-purple-500 h-32 rounded transition-all hover:h-40"></div>
+          <div class="w-8 bg-purple-400 h-24 rounded transition-all hover:h-36"></div>
+          <div class="w-8 bg-purple-600 h-28 rounded transition-all hover:h-44"></div>
+          <div class="w-8 bg-purple-300 h-20 rounded transition-all hover:h-32"></div>
+          <div class="w-8 bg-purple-700 h-36 rounded transition-all hover:h-48"></div>
+        </div>
+      </div>
+
+      <div class="p-6 rounded-3xl bg-white dark:bg-gray-900 shadow-xl hover:shadow-2xl transition">
+        <h3 class="text-xl font-bold mb-6">Internship Completion</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Software Development</span>
+              <span class="font-semibold">80%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+              <div class="h-full w-[80%] bg-gradient-to-r from-purple-500 to-blue-500 transition-all"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Marketing & Strategy</span>
+              <span class="font-semibold">50%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+              <div class="h-full w-[50%] bg-gradient-to-r from-green-500 to-teal-500 transition-all"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span>Design & Creative</span>
+              <span class="font-semibold">70%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden">
+              <div class="h-full w-[70%] bg-gradient-to-r from-pink-500 to-orange-500 transition-all"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="text-center mt-16">
+      <a href="#pricing" class="inline-block bg-gradient-to-r from-purple-600 to-blue-600 px-12 py-4 rounded-3xl text-white font-semibold hover:scale-105 hover:shadow-2xl transition-transform duration-300">
+        Upgrade Your Plan 🚀
+      </a>
+    </div>
+
+  </main>
+</section>
+
+<script>
+const menuButton = document.getElementById('mobileMenuButton');
+const mobileMenu = document.getElementById('mobileMenu');
+
+menuButton.addEventListener('click', () => {
+  mobileMenu.classList.toggle('-translate-x-full');
+});
+</script>

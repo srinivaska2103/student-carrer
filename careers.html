@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/share.png">
+<title>Careers-StudentIQ</title>
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: { colors: { primary: '#7c3aed' } }
+  }
+}
+</script>
+<!-- Include Alpine.js in your <head> -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+<!-- AOS for scroll animations -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<!-- Feather Icons -->
+<script src="https://unpkg.com/feather-icons"></script>
+
+<style>
+.nav-link { position: relative; }
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: #7c3aed;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { width: 100%; }
+</style>
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+
+<!-- ================= NAVBAR ================= -->
+<header class="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur shadow">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+  <img src="/assets/share.png"
+       class="w-8 h-8 bg-transparent"
+       alt="StudentIQ Logo" />
+       
+  <h1 class="text-xl font-bold text-primary">
+    StudentIQ
+  </h1>
+</div>
+    <nav class="hidden lg:flex gap-6 text-sm font-medium">
+      <a class="nav-link " href="/index.html">Home</a>
+      <a class="nav-link" href="/careers.html">Careers</a>
+      <a class="nav-link" href="/article.html">Articles</a>
+      <a class="nav-link" href="/exams.html">Exams</a>
+      <a class="nav-link" href="/internships.html">Internships</a>
+      <a class="nav-link" href="/roadmap.html">Roadmap</a>
+      <a class="nav-link" href="/skills.html">Skills</a>
+      <a class="nav-link" href="/pricing.html">Pricing</a>
+      <!-- <a class="nav-link" href="/studentdashboard.html">Dashborad</a> -->
+      <!-- DASHBOARD DROPDOWN -->
+<div class="relative group">
+
+  <!-- Main Link -->
+  <button
+    id="dashboardBtn"
+    class="nav-link flex items-center gap-1 font-medium hover:text-primary transition"
+  >
+    Dashboard
+    <svg class="w-4 h-4 mt-0.5 transition group-hover:rotate-180"
+      fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <!-- Dropdown -->
+  <div
+    id="dashboardMenu"
+    class="absolute left-0 mt-3 w-52 bg-white dark:bg-gray-900 rounded-xl shadow-lg
+           opacity-0 invisible group-hover:opacity-100 group-hover:visible
+           transition-all duration-200
+           md:block hidden"
+  >
+    <a href="/studentdashboard.html"
+       class="block px-5 py-3 hover:bg-purple-50 dark:hover:bg-gray-800 rounded-t-xl transition">
+      🎓 Student Dashboard
+    </a>
+    <a href="/admindashboard.html"
+       class="block px-5 py-3 hover:bg-purple-50 dark:hover:bg-gray-800 rounded-b-xl transition">
+      🛠 Admin Dashboard
+    </a>
+  </div>
+
+</div>
+
+      
+      <a class="nav-link" href="/contact.html">Contact</a>
+      <a href="/login.html" class="bg-primary text-white px-4 py-2 rounded-lg hover:scale-105 transition" href="/login.html">Login</a>
+    </nav>
+    <div class="lg:hidden flex gap-3">
+      <button onclick="toggleTheme()"><i data-feather="moon"></i></button>
+      <button onclick="toggleMenu()"><i data-feather="menu"></i></button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden lg:hidden px-6 pb-6 space-y-3 bg-white dark:bg-gray-900">
+    <a class="block nav-link" href="/index.html">Home</a>
+    <a class="block nav-link" href="/careers.html">Careers</a>
+    <a class="block nav-link" href="/article.html">Articles</a>
+    <a class="block nav-link" href="/exams.html">Exams</a>
+    <a class="block nav-link" href="/internships.html">Internships</a>
+    <a class="block nav-link" href="/roadmap.html">Roadmap</a>
+    <a class="block nav-link" href="/skills.html">Skills</a>
+    <a class="block nav-link" href="/pricing.html">Pricing</a>
+    <!-- <a class="block" href="/studentdashboard.html">Dashborad</a> -->
+   <!-- DASHBOARD DROPDOWN -->
+<div class="relative" x-data="{ open: false }">
+
+  <!-- Main Link -->
+  <button 
+    @click="open = !open" 
+    class="nav-link flex items-center gap-1 font-medium hover:text-primary transition w-full md:w-auto">
+    Dashboard
+    <svg :class="{'rotate-180': open}" class="w-4 h-4 mt-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+    </svg>
+  </button>
+
+  <!-- Dropdown Menu -->
+  <div
+    x-show="open"
+    @click.outside="open = false"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 transform -translate-y-2"
+    x-transition:enter-end="opacity-100 transform translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 transform translate-y-0"
+    x-transition:leave-end="opacity-0 transform -translate-y-2"
+    class="absolute left-0 mt-2 w-56 bg-white dark:bg-gray-900 rounded-xl shadow-lg z-50"
+    style="display: none;"
+  >
+    <a href="/studentdashboard.html" class="block px-5 py-3 hover:bg-purple-50 dark:hover:bg-gray-800 rounded-t-xl transition">
+      🎓 Student Dashboard
+    </a>
+    <a href="/admindashboard.html" class="block px-5 py-3 hover:bg-purple-50 dark:hover:bg-gray-800 rounded-b-xl transition">
+      🛠 Admin Dashboard
+    </a>
+  </div>
+
+</div>
+
+
+
+    <a class="block" href="/contact.html">Contact</a>
+    <a class="block bg-primary text-white text-center py-2 rounded-lg" href="/login.html">Login</a>
+  </div>
+</header>
+<!-- ================= CAREER HERO ================= -->
+<section class="bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-600 text-white">
+  <div class="max-w-6xl mx-auto px-6 py-28 text-center">
+
+    <span class="inline-block mb-6 px-6 py-2 rounded-full bg-white/20 text-sm tracking-wide">
+      Career Intelligence Powered by StudentIQ
+    </span>
+
+    <h1 class="text-4xl md:text-5xl xl:text-6xl font-extrabold leading-tight">
+      Careers Are No Longer Chosen.  
+      <span class="text-yellow-300">They Are Engineered.</span>
+    </h1>
+
+    <p class="mt-8 max-w-3xl mx-auto text-lg md:text-xl text-white/90">
+      The future does not reward degrees alone.  
+      It rewards adaptability, skill intelligence, and informed decisions.
+      StudentIQ helps students discover careers aligned with their strengths,
+      market demand, and long-term growth — using AI-driven insights.
+    </p>
+
+    <div class="mt-12 flex flex-wrap justify-center gap-6">
+      <a href="#careers"
+         class="bg-white text-purple-700 px-8 py-4 rounded-xl font-semibold
+                hover:scale-105 hover:shadow-xl transition">
+        Explore Career Paths
+      </a>
+
+      <a href="#"
+         class="border border-white/40 px-8 py-4 rounded-xl font-semibold
+                hover:bg-white/10 transition">
+        Get AI Career Guidance
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- ================= CAREER INTRO (DEEP + BOXED) ================= -->
+<section class="bg-gray-50 dark:bg-gray-900 py-28" >
+  <div class="max-w-6xl mx-auto px-6 grid gap-10 lg:grid-cols-3" >
+
+    <!-- LEFT: Core Narrative -->
+    <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-3xl p-10 shadow-xl
+                hover:shadow-2xl transition space-y-8" >
+
+      <h2 class="text-3xl md:text-4xl font-extrabold leading-tight">
+        Why Career Decisions Feel Harder Than Ever
+      </h2>
+
+      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+        For today’s students, confusion is not a lack of ambition —
+        it is a rational response to an unpredictable world.
+        Career paths that once felt stable now shift rapidly,
+        driven by automation, artificial intelligence,
+        and global competition.
+      </p>
+
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+        Research across education and workforce studies consistently shows
+        that students face more choices than any previous generation —
+        yet receive less clarity on which choices actually compound into
+        long-term success.
+        Degrees still matter, but they no longer guarantee relevance.
+        Skills matter more, but few students are taught which skills last.
+      </p>
+
+      <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+        Traditional career guidance assumes a linear world:
+        <span class="font-medium text-gray-800 dark:text-gray-200">
+          study → degree → job → stability.
+        </span>
+        That model worked when industries evolved slowly.
+        Today, careers behave more like living systems —
+        continuously adapting, recombining, and redefining themselves.
+      </p>
+
+      <p class="text-gray-700 dark:text-gray-300 text-lg font-medium">
+        The pressure students feel is not weakness.
+        It is awareness.
+      </p>
+
+    </div>
+
+    <!-- RIGHT: Insight Boxes -->
+    <div class="space-y-8">
+
+      <!-- Insight Box 1 -->
+      <div class="bg-gradient-to-br from-purple-600 to-indigo-600
+                  text-white rounded-3xl p-8 shadow-xl hover:scale-[1.02] transition">
+
+        <h3 class="text-xl font-semibold mb-4">
+          The Hidden Shift in Careers
+        </h3>
+
+        <p class="text-white/90 leading-relaxed text-sm">
+          The fastest-growing roles today did not exist a decade ago.
+          This trend will accelerate.
+          Career success is no longer about choosing the “right job” —
+          it is about building skills that adapt as roles change.
+        </p>
+      </div>
+
+      <!-- Insight Box 2 -->
+      <div class="bg-white dark:bg-gray-800 rounded-3xl p-8 shadow-xl
+                  hover:shadow-2xl transition">
+
+        <h3 class="text-xl font-semibold mb-4">
+          The Question That Changes Everything
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+          The smartest students no longer ask:
+        </p>
+
+        <p class="mt-3 text-lg font-semibold text-primary">
+          “What should I become?”
+        </p>
+
+        <p class="mt-3 text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
+          They ask:
+        </p>
+
+        <p class="mt-2 text-lg font-semibold text-primary">
+          “Which skills will compound over time — even as industries evolve?”
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+<!-- ================= CAREERS ================= -->
+<section id="careers" class="py-28 bg-gray-50 dark:bg-gray-900">
+  <div class="max-w-7xl mx-auto px-6" data-aos="fade-up">
+    <h2 class="text-4xl font-extrabold mb-6 text-center">Explore Career Paths</h2>
+    <p class="text-center text-gray-600 dark:text-gray-400 mb-12 max-w-3xl mx-auto">
+      Discover high-demand career paths designed for students and professionals aiming to excel in the modern workforce.  
+      Each career path includes recommended skills, tools, and practical experience to help you achieve your goals faster and smarter.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" data-aos="fade-up">
+
+      <!-- Data Analyst -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition relative border-2 border-transparent hover:border-primary">
+        <div class="absolute top-4 right-4 bg-primary text-white px-2 py-1 rounded-full text-xs font-semibold">Hot</div>
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">Data Analyst</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Dive deep into business data and unlock actionable insights. Learn SQL, Python, Excel, and visualization tools to analyze trends, identify patterns, and drive strategic decisions in any organization. This role offers a strong foundation for advancing into Business Intelligence and Data Science.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">SQL</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Python</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Excel</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Power BI</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Data Visualization</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore Data Analytics</a>
+      </div>
+
+      <!-- AI / ML Engineer -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition border-2 border-transparent hover:border-primary">
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">AI / ML Engineer</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Become a specialist in building intelligent systems. Master Python, machine learning algorithms, and deep learning frameworks to solve complex real-world problems. Learn model deployment, optimization, and evaluation to develop AI solutions that impact businesses and society.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Python</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">ML Algorithms</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Deep Learning</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">TensorFlow</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">PyTorch</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore AI/ML</a>
+      </div>
+
+      <!-- UX / UI Designer -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition border-2 border-transparent hover:border-primary">
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">UX / UI Designer</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Craft seamless digital experiences by learning user-centered design principles. Master wireframing, prototyping, usability testing, and design thinking. Collaborate with developers to create engaging and intuitive interfaces that delight users.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Figma</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Adobe XD</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Prototyping</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Wireframing</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">User Research</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore Design</a>
+      </div>
+
+      <!-- Full Stack Developer -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition border-2 border-transparent hover:border-primary">
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">Full Stack Developer</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Build end-to-end web applications using modern technologies. Learn frontend frameworks, backend APIs, databases, and deployment strategies to develop robust, scalable solutions. Ideal for problem-solvers and creative coders.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">HTML</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">CSS</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">JavaScript</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Node.js</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">React</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore Development</a>
+      </div>
+
+      <!-- Cloud Engineer -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition border-2 border-transparent hover:border-primary">
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">Cloud Engineer</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Design, deploy, and manage scalable cloud infrastructure. Master AWS, Azure, or GCP, and learn DevOps practices for continuous integration, deployment, and monitoring of modern cloud solutions.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">AWS</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Azure</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">GCP</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Docker</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">CI/CD</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore Cloud</a>
+      </div>
+      
+      <!-- AI / ML Engineer -->
+      <div class="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow hover:shadow-2xl hover:-translate-y-2 transition border-2 border-transparent hover:border-primary">
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary">AI / ML Engineer</h3>
+        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+          Become a specialist in building intelligent systems. Master Python, machine learning algorithms, and deep learning frameworks to solve complex real-world problems. Learn model deployment, optimization, and evaluation to develop AI solutions that impact businesses and society.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Python</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">ML Algorithms</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">Deep Learning</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">TensorFlow</span>
+          <span class="px-2 py-1 bg-gray-200 dark:bg-gray-700 rounded-full">PyTorch</span>
+        </div>
+        <a href="#" class="inline-block mt-2 bg-primary text-white px-5 py-2 rounded-lg hover:scale-105 transition">Explore AI/ML</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ================= SALARY & GROWTH ================= -->
+<section class="max-w-7xl mx-auto px-6 py-20" data-aos="fade-up">
+  <h2 class="text-3xl font-bold text-center mb-14">
+    Salary & Career Growth Trends
+  </h2>
+
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+    <!-- Career Card -->
+    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow
+                hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-4">Data Scientist</h3>
+
+      <!-- Salary -->
+      <p class="text-sm text-gray-500 mb-2">Average Salary Growth</p>
+      <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-3 mb-4">
+        <div class="bg-purple-600 h-3 rounded-full w-[85%]"></div>
+      </div>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        ₹6 LPA → ₹25+ LPA (10 Years)
+      </p>
+
+      <!-- Growth -->
+      <div class="mt-6 flex items-center justify-between">
+        <span class="text-sm text-gray-500">Industry Growth</span>
+        <span class="text-green-600 font-semibold">▲ 32% Faster than average</span>
+      </div>
+    </div>
+
+    <!-- Career Card -->
+    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow
+                hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-4">Product Manager</h3>
+
+      <p class="text-sm text-gray-500 mb-2">Salary Growth</p>
+      <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-3 mb-4">
+        <div class="bg-indigo-600 h-3 rounded-full w-[78%]"></div>
+      </div>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        ₹8 LPA → ₹30+ LPA
+      </p>
+
+      <div class="mt-6 flex items-center justify-between">
+        <span class="text-sm text-gray-500">Industry Demand</span>
+        <span class="text-green-600 font-semibold">▲ High Leadership Growth</span>
+      </div>
+    </div>
+
+    <!-- Career Card -->
+    <div class="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow
+                hover:shadow-xl transition">
+      <h3 class="text-xl font-semibold mb-4">Cybersecurity Analyst</h3>
+
+      <p class="text-sm text-gray-500 mb-2">Salary Growth</p>
+      <div class="w-full bg-gray-200 dark:bg-gray-800 rounded-full h-3 mb-4">
+        <div class="bg-emerald-600 h-3 rounded-full w-[90%]"></div>
+      </div>
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        ₹5 LPA → ₹28+ LPA
+      </p>
+
+      <div class="mt-6 flex items-center justify-between">
+        <span class="text-sm text-gray-500">Future Security</span>
+        <span class="text-green-600 font-semibold">▲ Extremely Stable</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= AI CAREER SUGGESTIONS ================= -->
+<section class="bg-gradient-to-b from-white to-purple-50 dark:from-gray-900 dark:to-gray-800 py-28">
+  <div class="max-w-7xl mx-auto px-6" data-aos="fade-up">
+
+    <!-- Section Header -->
+    <div class="max-w-3xl mb-16">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-4">
+        AI-Generated Career Suggestions
+      </h2>
+      <p class="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+        Based on your interests, learning behavior, aptitude patterns,
+        and future-proof skill signals, StudentIQ’s AI surfaces career paths
+        that align with both personal strengths and long-term market demand.
+      </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+      <!-- Card 1 -->
+      <div class="group bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-xl
+                  hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+
+        <div class="flex items-center justify-between mb-6">
+          <span class="px-4 py-1.5 rounded-full text-xs font-semibold
+                       bg-purple-100 dark:bg-purple-800 text-purple-700 dark:text-purple-200">
+            High Alignment
+          </span>
+          <span class="text-sm text-gray-500">AI Match: 92%</span>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition">
+          AI Product Analyst
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+          A cross-functional role that blends data analysis, user insight,
+          and product strategy to guide AI-driven decision making.
+          Ideal for students who enjoy problem-solving and systems thinking.
+        </p>
+
+        <!-- Skills -->
+        <div class="mb-6">
+          <p class="text-sm font-semibold mb-2">Core Skills</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Data Analysis</span>
+            <span class="skill-pill">Product Thinking</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">AI Fundamentals</span>
+          </div>
+        </div>
+
+        <!-- Insight Box -->
+        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl text-sm">
+          <p class="font-semibold mb-1">Why AI Suggests This</p>
+          <p class="text-gray-600 dark:text-gray-400">
+            Strong analytical patterns, consistent curiosity,
+            and problem-decomposition behavior detected.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="group bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-xl
+                  hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+
+        <div class="flex items-center justify-between mb-6">
+          <span class="px-4 py-1.5 rounded-full text-xs font-semibold
+                       bg-blue-100 dark:bg-blue-800 text-blue-700 dark:text-blue-200">
+            Growing Demand
+          </span>
+          <span class="text-sm text-gray-500">AI Match: 88%</span>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition">
+          Data & Business Analyst
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+          Focuses on turning raw data into strategic insights.
+          This role acts as a bridge between business goals
+          and technical teams across industries.
+        </p>
+
+        <!-- Skills -->
+        <div class="mb-6">
+          <p class="text-sm font-semibold mb-2">Core Skills</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill">Excel</span>
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Visualization</span>
+            <span class="skill-pill">Critical Thinking</span>
+          </div>
+        </div>
+
+        <!-- Insight Box -->
+        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl text-sm">
+          <p class="font-semibold mb-1">Why AI Suggests This</p>
+          <p class="text-gray-600 dark:text-gray-400">
+            Strong pattern recognition, decision-based learning,
+            and logical structuring observed.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="group bg-white dark:bg-gray-900 rounded-3xl p-8 shadow-xl
+                  hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+
+        <div class="flex items-center justify-between mb-6">
+          <span class="px-4 py-1.5 rounded-full text-xs font-semibold
+                       bg-green-100 dark:bg-green-800 text-green-700 dark:text-green-200">
+            Future-Ready
+          </span>
+          <span class="text-sm text-gray-500">AI Match: 90%</span>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3 group-hover:text-primary transition">
+          UX / Product Designer
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6">
+          Designs intuitive user experiences for digital products.
+          Combines creativity, psychology, and user research
+          to shape how people interact with technology.
+        </p>
+
+        <!-- Skills -->
+        <div class="flex flex-wrap gap-2">
+  <span class="px-3 py-1 rounded-full text-xs font-semibold
+               bg-gray-100 dark:bg-gray-800
+               text-gray-700 dark:text-gray-300">
+    SQL
+  </span>
+
+  <span class="px-3 py-1 rounded-full text-xs font-semibold
+               bg-gray-100 dark:bg-gray-800
+               text-gray-700 dark:text-gray-300">
+    Product Thinking
+  </span>
+
+  <span class="px-3 py-1 rounded-full text-xs font-semibold
+               bg-gray-100 dark:bg-gray-800
+               text-gray-700 dark:text-gray-300">
+    AI Fundamentals
+  </span>
+</div>
+
+
+        <!-- Insight Box -->
+        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-xl text-sm">
+          <p class="font-semibold mb-1">Why AI Suggests This</p>
+          <p class="text-gray-600 dark:text-gray-400">
+            High creativity signals, empathy-driven decisions,
+            and strong visual reasoning patterns detected.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- ================= CAREER CARDS ================= -->
+<section id="careers" class="max-w-7xl mx-auto px-6 py-20 grid gap-10
+                            sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3" data-aos="fade-up">
+
+  <!-- Career Card -->
+  <div class="group bg-white dark:bg-gray-900 rounded-2xl shadow-lg
+              hover:shadow-2xl hover:-translate-y-2 transition p-8 space-y-6">
+
+    <h3 class="text-2xl font-bold group-hover:text-primary">
+      AI & Machine Learning Engineer
+    </h3>
+
+    <p class="text-gray-600 dark:text-gray-400 text-sm">
+      AI engineers design intelligent systems that learn from data,
+      automate decisions, and solve complex problems across industries
+      like healthcare, finance, and education.
+    </p>
+
+    <div>
+      <h4 class="font-semibold mb-2">Key Skills</h4>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Python</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Machine Learning</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Data Analysis</span>
+      </div>
+    </div>
+
+    <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl">
+      <h4 class="font-semibold mb-1">AI Career Insight</h4>
+      <p class="text-sm text-gray-700 dark:text-gray-300">
+        High-growth role with strong global demand.
+        Best suited for analytical thinkers who enjoy problem-solving.
+      </p>
+    </div>
+
+    <p class="text-sm text-gray-500">
+      Growth Outlook: <span class="font-semibold text-green-600">Very High</span>
+    </p>
+  </div>
+
+  <!-- Career Card -->
+  <div class="group bg-white dark:bg-gray-900 rounded-2xl shadow-lg
+              hover:shadow-2xl hover:-translate-y-2 transition p-8 space-y-6">
+
+    <h3 class="text-2xl font-bold group-hover:text-primary">
+      Product Designer (UI/UX)
+    </h3>
+
+    <p class="text-gray-600 dark:text-gray-400 text-sm">
+      Product designers shape how users experience digital products,
+      balancing creativity, usability, and business goals.
+    </p>
+
+    <div>
+      <h4 class="font-semibold mb-2">Key Skills</h4>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">UI Design</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">UX Research</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Figma</span>
+      </div>
+    </div>
+
+    <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl">
+      <h4 class="font-semibold mb-1">AI Career Insight</h4>
+      <p class="text-sm text-gray-700 dark:text-gray-300">
+        Ideal for creative thinkers with empathy for users.
+        Strong portfolio matters more than degrees.
+      </p>
+    </div>
+
+    <p class="text-sm text-gray-500">
+      Growth Outlook: <span class="font-semibold text-green-600">High</span>
+    </p>
+  </div>
+
+  <!-- Career Card -->
+  <div class="group bg-white dark:bg-gray-900 rounded-2xl shadow-lg
+              hover:shadow-2xl hover:-translate-y-2 transition p-8 space-y-6">
+
+    <h3 class="text-2xl font-bold group-hover:text-primary">
+      Data Analyst
+    </h3>
+
+    <p class="text-gray-600 dark:text-gray-400 text-sm">
+      Data analysts convert raw information into insights
+      that guide business strategy and decision-making.
+    </p>
+
+    <div>
+      <h4 class="font-semibold mb-2">Key Skills</h4>
+      <div class="flex flex-wrap gap-2">
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">SQL</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Excel</span>
+        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-800 rounded-full text-xs">Visualization</span>
+      </div>
+    </div>
+
+    <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-xl">
+      <h4 class="font-semibold mb-1">AI Career Insight</h4>
+      <p class="text-sm text-gray-700 dark:text-gray-300">
+        Excellent entry point into tech careers.
+        Enables transition into AI, business, or product roles.
+      </p>
+    </div>
+
+    <p class="text-sm text-gray-500">
+      Growth Outlook: <span class="font-semibold text-green-600">Strong</span>
+    </p>
+  </div>
+
+</section>
+<!-- ================= CAREER CTA ================= -->
+<section class="relative bg-gradient-to-br from-indigo-600 to-purple-700 py-24 text-white overflow-hidden" data-aos="fade-up">
+
+  <div class="absolute -top-32 -left-32 w-96 h-96 bg-white/20 rounded-full blur-3xl"></div>
+
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+
+    <h3 class="text-3xl md:text-4xl font-extrabold mb-6">
+      Don’t Guess Your Future.  
+      <span class="text-yellow-300">Design It.</span>
+    </h3>
+
+    <p class="text-lg text-white/90 mb-10">
+      StudentIQ analyzes your skills, interests, and performance
+      to recommend careers that grow with you —
+      not careers that expire.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-6">
+      <a href="/roadmap.html"
+         class="bg-white text-purple-700 px-8 py-4 rounded-xl font-semibold
+                hover:scale-105 hover:shadow-xl transition">
+        Get Personalized Career Path
+      </a>
+
+      <a href="/contact.html"
+         class="border border-white/40 px-8 py-4 rounded-xl font-semibold
+                hover:bg-white/10 transition">
+        Talk to an Advisor
+      </a>
+    </div>
+
+  </div>
+</section>
+<!-- ================= FOOTER ================= -->
+<footer class="bg-gray-900 text-gray-300 py-12">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-8">
+
+    <!-- About -->
+    <div>
+      <h3 class="font-bold text-white text-xl mb-4">StudentIQ</h3>
+      <p>Empowering students to make smarter career choices with actionable insights and skill development.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div>
+      <h4 class="font-bold mb-4">Quick Links</h4>
+      <ul class="space-y-2">
+        <li><a href="/careers.html" class="hover:text-white transition">Careers</a></li>
+        <li><a href="/article.html" class="hover:text-white transition">Articles</a></li>
+        <li><a href="/exams.html" class="hover:text-white transition">Exams</a></li>
+        <li><a href="/internships.html" class="hover:text-white transition">Internships</a></li>
+        <li><a href="/pricing.html" class="hover:text-white transition">Pricing</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div>
+      <h4 class="font-bold mb-4">Contact</h4>
+      <p>Email: support@studentiq.com</p>
+      <p>Phone: +91 9876543210</p>
+      <p>Address: Bangalore, India</p>
+    </div>
+
+    <!-- Newsletter & Social -->
+    <div>
+      <h4 class="font-bold mb-4">Newsletter</h4>
+      <p class="text-sm mb-4">Subscribe to get the latest updates, articles, and internship opportunities.</p>
+      <form class="flex gap-2">
+        <input type="email" placeholder="Enter your email" class="w-full px-3 py-2 rounded-l-xl focus:outline-none text-gray-900">
+        <button class="bg-primary text-white px-4 py-2 rounded-r-xl font-semibold hover:bg-purple-700 transition">Subscribe</button>
+      </form>
+
+<!-- ================= SOCIAL ICONS ================= -->
+<div class="flex gap-4 mt-6">
+
+  <!-- GitHub -->
+  <a href="#" aria-label="GitHub"
+     class="p-3 rounded-lg bg-white/10 hover:bg-white/20 transition">
+    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 0.297c-6.63 0-12 5.373-12 12
+      0 5.303 3.438 9.8 8.205 11.387
+      0.6 0.113 0.82-0.258 0.82-0.577
+      0-0.285-0.01-1.04-0.015-2.04
+      -3.338 0.726-4.042-1.416-4.042-1.416
+      -0.546-1.387-1.333-1.757-1.333-1.757
+      -1.089-0.745 0.084-0.73 0.084-0.73
+      1.205 0.084 1.838 1.236 1.838 1.236
+      1.07 1.834 2.809 1.305 3.495 0.998
+      0.108-0.776 0.417-1.305 0.76-1.605
+      -2.665-0.3-5.467-1.332-5.467-5.93
+      0-1.31 0.469-2.38 1.236-3.22
+      -0.123-0.303-0.535-1.523 0.117-3.176
+      0 0 1.008-0.322 3.301 1.23
+      0.957-0.266 1.983-0.399 3.003-0.404
+      1.02 0.005 2.047 0.138 3.006 0.404
+      2.291-1.552 3.297-1.23 3.297-1.23
+      0.653 1.653 0.241 2.873 0.118 3.176
+      0.77 0.84 1.235 1.91 1.235 3.22
+      0 4.61-2.807 5.625-5.479 5.92
+      0.43 0.372 0.823 1.103 0.823 2.222
+      0 1.606-0.014 2.896-0.014 3.286
+      0 0.321 0.216 0.694 0.825 0.576
+      C20.565 22.092 24 17.592 24 12.297
+      c0-6.627-5.373-12-12-12z"/>
+    </svg>
+  </a>
+
+  <!-- YouTube -->
+  <a href="#" aria-label="YouTube"
+     class="p-3 rounded-lg bg-white/10 hover:bg-red-600 transition">
+    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136
+      C19.505 3.545 12 3.545 12 3.545
+      s-7.505 0-9.377 0.505
+      A3.016 3.016 0 000.502 6.186
+      C0 8.07 0 12 0 12
+      s0 3.93 0.502 5.814
+      a3.016 3.016 0 002.121 2.136
+      C4.495 20.455 12 20.455 12 20.455
+      s7.505 0 9.377-0.505
+      a3.016 3.016 0 002.121-2.136
+      C24 15.93 24 12 24 12
+      s0-3.93-0.502-5.814z
+      M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  </a>
+
+ <!-- Facebook -->
+<a href="#"
+   aria-label="Facebook"
+   class="group relative flex items-center justify-center w-12 h-12 rounded-xl 
+          bg-white/10 backdrop-blur 
+          transition-all duration-300 
+          hover:bg-[#1877F2] hover:scale-110 hover:shadow-[0_10px_30px_rgba(24,119,242,0.45)]">
+
+  <svg class="w-6 h-6 text-white transition-transform duration-300 group-hover:scale-110"
+       fill="currentColor"
+       viewBox="0 0 24 24">
+    <path
+      d="M22.675 0h-21.35C.597 0 0 .597 0 1.326v21.348C0 
+         23.403.597 24 1.326 24H12.82v-9.294H9.692v-3.622h3.128V8.413
+         c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 
+         2.795.143v3.24l-1.918.001c-1.504 
+         0-1.796.715-1.796 
+         1.763v2.313h3.587l-.467 
+         3.622h-3.12V24h6.116C23.403 
+         24 24 23.403 24 22.674V1.326C24 
+         .597 23.403 0 22.675 0z" />
+  </svg>
+</a>
+
+
+  <!-- Twitter / X -->
+  <a href="#" aria-label="Twitter"
+     class="p-3 rounded-lg bg-white/10 hover:bg-blue-500 transition">
+    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M24 4.557a9.93 9.93 0 01-2.828.775
+      4.932 4.932 0 002.165-2.724
+      9.864 9.864 0 01-3.127 1.195
+      4.916 4.916 0 00-8.384 4.482
+      A13.94 13.94 0 011.671 3.149
+      a4.916 4.916 0 001.523 6.573
+      4.9 4.9 0 01-2.229-.616
+      c-0.054 2.281 1.581 4.415 3.949 4.89
+      a4.935 4.935 0 01-2.224.084
+      4.92 4.92 0 004.6 3.417
+      A9.867 9.867 0 010 19.54
+      a13.94 13.94 0 007.548 2.209
+      c9.057 0 14.01-7.496 14.01-13.986
+      0-0.21-0.006-0.423-0.016-0.634
+      A10.012 10.012 0 0024 4.557z"/>
+    </svg>
+  </a>
+
+</div>
+
+    </div>
+
+  </div>
+
+  <div class="mt-12 text-center text-sm text-gray-500">
+    &copy; 2025 StudentIQ. All rights reserved.
+  </div>
+</footer>
+
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 1200 });
+feather.replace();
+
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('hidden');
+}
+
+function toggleTheme() {
+  document.documentElement.classList.toggle('dark');
+}
+</script>
+
+<script>
+function toggleDashboard() {
+  const menu = document.getElementById('dashboardMenu');
+  const icon = document.getElementById('dashboardIcon');
+  menu.classList.toggle('hidden');
+  icon.classList.toggle('rotate-180');
+}
+</script>
+<script>
+  window.addEventListener("scroll", () => {
+    const scrollTop = document.documentElement.scrollTop;
+    const scrollHeight =
+      document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const progress = (scrollTop / scrollHeight) * 100;
+    document.getElementById("progressBar").style.width = progress + "%";
+  });
+</script>
+
+
+</body>
+</html>
+
+
